@@ -23,8 +23,15 @@ pip install datoso_seed_vpinmame
 
 ## Usage
 
-Check [Datoso](https://github.com/laromicas/datoso) for usage.
+```bash
+datoso vpinmame --fetch --process     # or -f -p
+datoso vpinmame -f -p --use-internal  # datoso's downloader instead of the internetarchive library
+datoso vpinmame -h                    # every option
+```
 
+Options apply to that run; make one permanent with e.g.
+`datoso config --set INTERNET_ARCHIVE.IADownloadUtility False`.
+See [Datoso](https://github.com/laromicas/datoso) for configuration and the other commands.
 
 ## TODO
 
