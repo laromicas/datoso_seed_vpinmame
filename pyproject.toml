@@ -27,6 +27,9 @@ dependencies = [
 ]
 dynamic = ["version"]
 
+[project.entry-points."datoso.seeds"]
+vpinmame = "datoso_seed_vpinmame.seed:SEED"
+
 [project.urls]
 "Source Code"       = "https://github.com/laromicas/datoso_seed_vpinmame"
 
