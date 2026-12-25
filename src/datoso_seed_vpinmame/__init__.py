@@ -1,6 +1,6 @@
 """Initialize seed variables."""
 __all__ = ['__author__', '__description__', '__version__']
-__version__ = '2.0.0b3'
+__version__ = '2.0.0b4'
 __author__ = 'Lacides Miranda'
 __description__ = "Visual PinMAME it's a Dot Matrix Display emulator, does not include any pinball tables, '\
     'but can be used with pinball emulators such as Visual Pinball X."
