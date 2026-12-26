@@ -2,12 +2,11 @@
 
 # Datoso Seed Visual PinMAME
 
-Datoso is a WIP Python command line tool to download and organize your Dat Roms.
-As today the tool supports dat-omatic, redump, and translated-english dats.
-It merges all the dats in a tree folder structure thought to use with Emulators rather than dats.
-The dat file format must be compatible with [ROMVault](https://www.romvault.com/).
+Makes the DAT of [PinMAME](https://github.com/vpinball/pinmame) for [Datoso](https://github.com/laromicas/datoso): it
+downloads the newest release (also the pre-releases), runs `pinmame -listxml`, and writes a DAT with the version and the
+date of that release. The DAT goes to `Pinball/VPinMAME`.
 
-Visual PinMAME it's a Dot Matrix Display emulator, does not include any pinball tables, but can be used with pinball emulators such as Visual Pinball X.
+Visual PinMAME emulates the hardware of pinball machines. It has no tables: use it with e.g. Visual Pinball X.
 
 ## Installation
 
@@ -28,11 +27,15 @@ datoso vpinmame --fetch --process     # or -f -p
 datoso vpinmame -h                    # every option
 ```
 
+| Setting `[VPINMAME]` | Default | Flag |
+|---|---|---|
+| `System` | the build that runs here | `--system {win-x64,win-x86,linux-x64,osx-x64}` |
+
+- On Windows and WSL the Windows program is used. On Linux it is `xpinmame`, which needs the X11 libraries.
+- Not every release has a build for Linux; then the newest one that has it is used, with a warning.
+- The DAT says which ROMs are shared (`cloneof`, `romof`, `merge`), so ROMVault can make split or merged sets.
+
 See [Datoso](https://github.com/laromicas/datoso) for configuration and the other commands.
-
-## TODO
-
--   Tests
 
 ## Contributing
 

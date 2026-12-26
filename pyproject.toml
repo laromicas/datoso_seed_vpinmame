@@ -23,7 +23,6 @@ classifiers = [
 ]
 dependencies = [
     "datoso>=2.0.0b4,<3",
-    "datoso-fetch-internetarchive>=2.0.0b4,<3",
 ]
 dynamic = ["version"]
 
