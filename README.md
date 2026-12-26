@@ -31,6 +31,7 @@ datoso vpinmame -h                    # every option
 |---|---|---|
 | `System` | the build that runs here | `--system {win-x64,win-x86,linux-x64,osx-x64}` |
 
+- While the newest release is the same, a fetch downloads nothing and does not run PinMAME: the DAT stays.
 - On Windows and WSL the Windows program is used. On Linux it is `xpinmame`, which needs the X11 libraries.
 - Not every release has a build for Linux; then the newest one that has it is used, with a warning.
 - The DAT says which ROMs are shared (`cloneof`, `romof`, `merge`), so ROMVault can make split or merged sets.

@@ -59,7 +59,7 @@ def find_build(releases: list[dict], system: str) -> tuple[dict, str]:
 
 
 def fetch(ctx: FetchContext) -> None:
-    """Download the newest PinMAME, and make the DAT with its -listxml."""
+    """Make the DAT with the -listxml of the newest PinMAME; with the same release as before, take the DAT made then."""
     system = ctx.settings.get('System') or default_system()
     if system not in BUILDS:
         msg = f'System = {system}: it must be one of {", ".join(BUILDS)}'
@@ -69,6 +69,14 @@ def fetch(ctx: FetchContext) -> None:
     newest = max(releases, key=lambda one: one['published_at'] or '')
     if newest is not release:
         ctx.log.warning('PinMAME %s has no build for %s; %s is used', newest['tag_name'], system, release['tag_name'])
+    version = release['tag_name'].removeprefix('v')
+    output = ctx.folder() / f'VPinMAME {version}.dat'
+    made = ctx.permanent('made')
+    last = made / f'{version} {system} {__version__}.dat'  # a new seed may write another DAT
+    if last.is_file():
+        ctx.log.info('PinMAME %s: nothing new', version)
+        shutil.copyfile(last, output)
+        return
     folder = ctx.work / 'pinmame'
     try:
         shutil.unpack_archive(ctx.download(link), folder, 'zip')
@@ -77,8 +85,11 @@ def fetch(ctx: FetchContext) -> None:
         raise SeedFetchError(msg) from exc
     listing = ctx.work / 'listxml.xml'
     write_listxml(folder / BUILDS[system][1], listing)
-    version = release['tag_name'].removeprefix('v')
-    write_dat(listing, ctx.folder() / f'VPinMAME {version}.dat', version, release['published_at'][:10])
+    write_dat(listing, output, version, release['published_at'][:10])
+    for old in made.glob('*'):
+        old.unlink()
+    shutil.copyfile(output, made / 'new.tmp')
+    (made / 'new.tmp').replace(last)
 
 
 def write_listxml(program: Path, output: Path) -> None:

@@ -92,6 +92,18 @@ def test_run(run, tmp_path):
         {'name': 'x.bin', 'size': '4', 'status': 'nodump'}]
 
 
+def test_the_same_release_is_not_downloaded_again(run, monkeypatch):
+    good = f'cat <<"END"\n{LISTING}END'
+    first = run(good)
+    second = run('exit 3')  # it would fail if it ran
+    assert (second.fetched.result, second.fetched.changed) == ('ok', False)
+    assert (second.placed, second.downloaded) == (first.placed, first.downloaded)
+    assert [str(one.action) for one in second.processed.results] == ['Unchanged']
+    monkeypatch.setitem(OLD, 'tag_name', 'v3.7.0-478-c')  # a new release: it runs
+    assert run('exit 3').fetched.result == 'failed'
+    assert run(good).placed == ['Pinball/VPinMAME/VPinMAME 3.7.0-478-c.dat']
+
+
 @pytest.mark.parametrize(('script', 'system'), [
     ('echo broken >&2; exit 3', 'linux-x64'), ('echo "<mame>"', 'linux-x64'), ('echo "<mame/>"', 'linux-x64'),
     (None, 'linux-x64'), ('', 'osx-x64'), ('', 'amiga')])
